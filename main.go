@@ -20,12 +20,14 @@ func main() {
 	http.ListenAndServe(":8080", nil)
 }
 
+// mets l'URL pour afficher la page
 func accueil(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
 		http.Error(w, "Template not found", 404)
 		return
 	}
 
+	//parcours le dossier templates pour afficher le dossier 
 	tmpl, err := template.ParseFiles("templates/index.html")
 	if err != nil {
 		http.Error(w, "Template not found", 404)
